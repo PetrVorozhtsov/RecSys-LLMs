@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+outputs/
+submission/*session*.jsonl
+submission/*.zip
+submission/render_check/
+identity.json
+student_verification.json
+

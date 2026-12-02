@@ -1,0 +1,38 @@
+{
+  "question": "Does seven-feature LLM risk encoding improve ranking over the same-information statistical control?",
+  "main": "Frozen HW2 seven-feature run, 100 actual inference calls; reused transparently",
+  "ablation": "Retain volatility and maximum drawdown only in historical input and risk-match scorer",
+  "active_metric_indices": [
+    0,
+    1
+  ],
+  "fixed": [
+    "cohort",
+    "cutoff",
+    "truth definition",
+    "candidate IDs and order",
+    "model weights",
+    "quantization",
+    "generation settings",
+    "rank prior weight .75",
+    "risk weight .25"
+  ],
+  "normalization": "Mean over active dimensions: seven in main, two in ablation; risk-block weight remains .25",
+  "hypothesis": "Removing five dimensions may change profile informativeness and recommendations; improvement not assumed",
+  "selection": "All frozen 100 users; no filtering by future truth or measured score",
+  "primary_metric": "All-user macro nDCG@10, empty truth zero",
+  "secondary": "Nonempty-truth mean and count; invalid/fallback coverage; profile sensitivity; candidate recall",
+  "inference": "100 fresh requests for ablation2; no retry based on content or quality; persist each attempt",
+  "protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+  "source_files": {
+    "protocol.json": "b3cc0f3ac43ddac889a7852e92246271768007b862669f7aef64c1892c6fb8fd",
+    "cases.jsonl": "ab488cb5c5bb0619cd9b2accb43ad7f6e33ce9b5f1aad2c7bd1a829eff5a95b1",
+    "prompts.jsonl": "2b1566ccc15ddbeb563c17f6ceac93811d626c1849791f2932694470825eeb91",
+    "responses.jsonl": "353dc29bb0fc1aa78c9f5f98ff570f11a892b45b6e07d770a30558a02406b9be",
+    "model.json": "46176a0a07ba74f8640db00fb3de9b126efde354c9fd9b45ea165e190b51d053",
+    "metrics.json": "7015f0676a8f08f271f84340c948da93511a2b154439ba78372db785412e244f",
+    "candidate_features.json": "10fd2672c7e3b727c37291cb9ad50e7b98a408e453a3009ac599e71f20f73bda"
+  },
+  "development_only": true,
+  "created_utc": "2026-12-02T10:30:20.693219+00:00"
+}

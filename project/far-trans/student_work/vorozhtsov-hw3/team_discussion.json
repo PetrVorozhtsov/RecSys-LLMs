@@ -1,0 +1,6 @@
+{
+  "text": "The student reports post-HW2 team discussions and alignment with Vladimir Nosov. His own seven-measure risk-Encoder question remains the primary individual direction. Nosov's HW3 report [9] motivates keeping history and candidates matched, separating retrieval from ranking failures, and recording uncertainty and invalid outputs. These methodological ideas support this study; his measurements are not imported as our results. The proposed team integration of Encoder, Ranker and selective routing remains a future factorial study: no combined pipeline or approved common interface is claimed here. The individual seven-versus-two feature ablation follows the student's earlier plan rather than replacing it with the colleague's profile-field experiment.",
+  "source_file": "HW3_Nosov_Enhanced.pdf",
+  "source_sha256": "477d2bfa039a842ffdcaee8b38385dbaa6bdd9b48b24bdff3075f81587d8843e",
+  "user_confirmation": "User confirmed discussions and alignment with Vladimir in the current chat."
+}
