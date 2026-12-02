@@ -70,17 +70,23 @@ separate. Reused main-run timing and new-ablation timing are labelled separately
 Published instructor LLM results form an attributed reference comparison, not a
 new local run or a paired comparison with our risk Encoder.
 
-The student previously confirmed personally repeating HW2 checks. This applies
-to the reused main evidence, including the hand-worked drawdown and nDCG check.
-New HW3 automated checks are attributed to Codex. No unperformed new personal
-check or combined team experiment is claimed.
+The student confirmed independently repeating the HW2 and HW3 checks and manually
+validating the selected dataset and numerical examples. The report records the
+cohort-39 nDCG calculation and the 11.0204% drawdown example. Bulk checks remain
+automated; the human confirmation is preserved in the updated session export.
+The student also confirmed reading references [1-5], [8] and [9] in full;
+references [6] and [7] are technical sources consulted by Codex. Each reference
+has a role annotation in the final PDF. The comparison with Nosov distinguishes
+the risk Encoder from his direct Ranker and attributes his reported results.
+
+The final PDF has five main pages and one bibliography page. Its verification
+link pins student_verify.py to commit 35146c488a08beaea56d8db79017ab1c56c178cd.
+The full journal and deterministic 20-row spot-check evidence accompany the
+local archive; no new model inference was needed for the report revision.
 
 The individual PDF and AI-session export must be sent through the course channel;
 publishing this branch alone does not submit the homework.
 
 ## Student verification of 20 raw records
 
-See [STUDENT_VERIFY.md](STUDENT_VERIFY.md) for `student_verify.py`: a deterministic
-20-row sample from the complete transactions CSV, checked against all four files.
-Use `--full-audit` with saved HW3 artifacts to also execute all 15 journal checks.
-Raw sample logs are saved under ignored `validation/`.
+See [STUDENT_VERIFY.md](STUDENT_VERIFY.md) for student_verify.py and its full-journal mode.

@@ -1,4 +1,4 @@
-"""Build the five-page Session 3 paper draft from measured results."""
+"""Build the final Session 3 report with personal verification and source roles."""
 import json, html
 from pathlib import Path
 from reportlab.lib import colors
@@ -13,6 +13,8 @@ R=read('outputs/hw3/results.json'); I=read('identity.json')
 S=getSampleStyleSheet(); BLUE=colors.HexColor('#163A56'); GOLD=colors.HexColor('#BB862B')
 S.add(ParagraphStyle(name='BodyCustom',fontName='Helvetica',fontSize=9.25,leading=12,spaceAfter=5))
 S.add(ParagraphStyle(name='SmallCustom',fontName='Helvetica',fontSize=8,leading=10,spaceAfter=4))
+S.add(ParagraphStyle(name='ReferenceCustom',fontName='Helvetica',fontSize=8.5,leading=10.6,spaceAfter=3))
+S.add(ParagraphStyle(name='ReferenceNote',fontName='Helvetica-Oblique',fontSize=8,leading=10,spaceAfter=7))
 S.add(ParagraphStyle(name='TitleCustom',fontName='Helvetica-Bold',fontSize=20,leading=23,textColor=BLUE,spaceAfter=12))
 S.add(ParagraphStyle(name='HeadingCustom',fontName='Helvetica-Bold',fontSize=12,leading=15,textColor=BLUE,spaceBefore=9,spaceAfter=6))
 story=[]
@@ -39,6 +41,7 @@ p('Our existing question is whether an LLM-derived investor profile improves ran
 p('The research contribution is a controlled comparison plus a feature-family ablation and a mechanistic failure analysis. For a recommendation-system developer, an unsupported complex component adds inference cost without demonstrated ranking value. The experiment informs that component choice. It does not measure investment suitability, returns or user acceptance.')
 h('2. Related Work')
 table([['Study','Connection and boundary'],['Sanz-Cruzado et al., FAR-Trans [1]','Public transactions and prices support reproducible financial recommendation; this teaching split is separate from the paper benchmark.'],['Zhou et al., language profiles [2]','An LLM can encode history into a profile. Their MovieLens natural-language encoder/decoder differs from our numeric risk distributions and fixed scorer.'],['Spadea & Seneviratne, FLARKO [3]','Structured financial histories motivate context control. Their knowledge-graph and alignment training are outside this small inference-only study.'],['Lyu et al., LLM-Rec [4]','Item-text enrichment motivates the supplied course Encoder comparator. It differs from our user-risk representation.']], [150,340])
+p('The student personally studied the scientific sources [1-4] in full; source-specific contributions are annotated in References.','SmallCustom')
 p('Nearest conceptual prior work: history-to-profile encoding [2]. The narrow question here is whether seven measured risk-band dimensions add value relative to two under an identical retrieval/scoring pipeline, not whether language profiles universally work.','SmallCustom')
 page()
 h('3. Method')
@@ -73,13 +76,28 @@ p('<b>Mechanism.</b> A perfectly uniform profile contributes the same constant 0
 selected=sorted(R['failure_cases'],key=lambda x:x['scores']['llm_risk']-x['scores']['statistical_risk'],reverse=True)[:3]
 table([['Anonymous cohort case','Truth / in candidates','kNN = LLM7','Stat7','Stat2']]+[[str(c['cohort_index']),str(c['future_assets'])+' / '+str(c['candidate_hits']),f(c['scores']['llm_risk']),f(c['scores']['statistical_risk']),f(c['scores']['statistical_risk_2'])] for c in selected],[140,110,80,80,80])
 p('Cases are identified by frozen cohort position rather than customer ID; all 11 labelled cases are in results.json. Missing risk bands reduce available information, and retrieval misses two of 18 user-asset labels. Eighty-nine empty-truth users dilute every all-user mean under the required zero convention; they are retained. The earlier unconstrained three-user format pilot had two invalid outputs, whereas the fixed schema solved structural validity without solving semantic collapse.')
-h('5.2 Team discussion, contribution and limitations')
-team=read('team_discussion.json') if (ROOT/'team_discussion.json').exists() else {'text':'No new HW3 team discussion was supplied. The prior documented team milestone used chronological evaluation, user-kNN and fixed candidate lists. The individual project keeps the risk-Encoder question. Whether to change prompting, model capacity or retrieval remains unresolved.'}
-p(html.escape(team['text']))
-p('The student established the earlier seven-feature question and requested continuity with it. Codex implemented and ran this ablation, independently recomputed metrics and drafted the report. Companion-work ideas inform controls, chronological context, coverage and fallback reporting only; no direct colleague-score comparison is made. The student previously reported personally repeating the HW2 checks, including the drawdown calculation (1 - 8.72/9.80) x 100 = 11.020408% and the nDCG example 1/log2(5) = 0.430677. That confirmation applies to the reused main evidence. New HW3 checks are attributed to Codex; personal repetition of the new ablation is not asserted.')
-p('Limitations include one small development cohort, only 11 future buyers, one quantized model/backend, one greedy prompt with an explicit uniform-output example, and a strong kNN prior. Prompt anchoring and limited model capacity are hypotheses, not isolated causes. The two-feature intervention jointly removes input and scoring dimensions. No official final set was used. A next study should diagnose contrasting synthetic/earlier histories and a prompt without the literal uniform example before evaluating a frozen change on separate development data.')
+h('5.2 Different approaches and team discussion')
+p('Vladimir Nosov [9] tests an LLM as a Ranker: it directly reorders fixed candidates, with or without a supplied customer profile (customer type, risk level and investment capacity). This study uses the LLM as an Encoder: purchase ages and measured price-risk bands produce probability profiles consumed by a fixed scorer. Our profile describes observed purchase-risk patterns, rather than supplied questionnaire fields.')
+p('Nosov reports nDCG@10 of 0.0381 without the customer profile and 0.0368 with it; adding the profile improves no user and worsens two. The numerical LLM gain over his recency-frequency control does not pass his declared joint significance criterion. Here, both LLM profiles equal kNN at 0.0285; the two-feature statistical profile reaches 0.0334 versus 0.0267 for seven features. Thus his tested metadata block adds no demonstrated ranking benefit, whereas our tested Encoder produces near-uniform profiles with no incremental ranking effect.')
+p('These are complementary component studies, not a head-to-head comparison of Ranker and Encoder. Nosov uses 20 kNN neighbors and a bfloat16 backend; this study uses 50 neighbors and Q8_0. Initial kNN scores already differ (0.0346 versus 0.0285). Shared discussion supports matched inputs, separate retrieval/ranking diagnostics and explicit uncertainty. The student retains the original risk-Encoder question; a combined Encoder/Ranker or selective-routing design remains a future study.','SmallCustom')
+h('5.3 Limitations')
+p('Only 11 users have future purchases. The single development cohort, quantized model, greedy prompt with an explicit uniform-output example, missing risk bands and strong kNN prior limit generalization. Prompt anchoring and model capacity are hypotheses, not isolated causes. The feature-family ablation also changes per-dimension weights. No official final set was used. Next, diagnose contrasting earlier histories and a prompt without the literal uniform example before evaluating a frozen change on separate development data.')
+page()
+h('5.4 Personal verification and dataset checks')
+p('<b>Personal verification (2 December 2026).</b> I manually validated the verification results and checked the selected dataset examples documented in the journal. For cohort user 39, the sole relevant asset GRS393503008 appears at ranks 3, 4 and 1 for LLM/kNN, Stat7 and Stat2, giving nDCG@10 of 0.5000, 0.4307 and 1.0000 respectively (IDCG = 1). The price example gives (1 - 8.72/9.80) x 100 = 11.0204% drawdown. The automated audit matched all 900 scores and 9000 recommendation positions, checked 100 ablation pairs and passed 79 tests. I verified the selected calculations and reviewed the evidence; exhaustive temporal, membership and cohort-wide checks were automated.')
+p('The nDCG example is tied to saved predictions and raw future Buy labels. The drawdown example uses GRS434003000: a 9.80 EUR peak on 9 April 2021 followed by an 8.72 EUR trough on 11 May, in the pre-28-May purchase window. These are selected numerical checks; they do not imply manual inspection of every original transaction. The detailed validation journal and worksheet are included in the submission archive.')
+h('Reproducible verification script')
+script_url='https://github.com/PetrVorozhtsov/RecSys-LLMs/blob/35146c488a08beaea56d8db79017ab1c56c178cd/project/far-trans/student_work/vorozhtsov-hw3/student_verify.py'
+p('Runnable code: <link href="'+script_url+'" color="#163A56"><u>student_verify.py on GitHub (commit 35146c4)</u></link>. The companion STUDENT_VERIFY.md gives commands and artifact requirements.')
+p('The script deterministically selects 20 raw transaction rows from all 388,048 rows with seed 42, without filtering by the experiment cohort, dates or outcomes. It checks row policy, as-of metadata and pre-as-of prices, and separately recomputes drawdown and volatility. Insufficient windows remain unknown. The recorded spot check passed 20/20; 14 windows had sufficient coverage. The full-audit mode additionally checks all 15 stages of the journal using saved experiment artifacts. Sampling alone is explicitly marked as a partial check. No new model calls are needed.')
+h('Personal source review and contribution')
+p('I personally read [1-5], [8] and [9] in full. They informed the development and refinement of my idea, research question, experimental design and interpretation. My earlier work [8] established the seven-feature question; Nosov\'s later report [9] informed discussion and further design. The bibliography identifies each source\'s role. My confirmations of independent numerical verification and source reading are preserved in the updated session export.')
 h('6. AI Usage Disclosure')
-p('OpenAI Codex desktop read requirements and primary sources, generated and tested code, executed local inference and audits, and drafted this paper. Qwen is the experimental model; pretrained weights and original bank data were not independently audited. The documented session export preserves visible coursework messages, generated code, tool calls and results while omitting internal instructions and private reasoning. Source hashes, saved outputs and runnable code accompany the PDF.','SmallCustom')
+p('The student defined and retained the research question, personally studied the listed sources and independently repeated the numerical and dataset checks. Codex assisted with implementation, local model execution, automated audits and manuscript preparation. Technical sources [6] and [7] were consulted by Codex to pin the model and inference runtime. Qwen is the experimental model. Automatic bulk checks and the student\'s selected manual validation are distinguished above. The session export preserves visible messages, generated code, tool calls, results and the student\'s confirmations; original bank data and pretrained weights were accepted from public releases.','SmallCustom')
+h('Reproducibility record')
+p('Experiment source: '+I['hw3_experiment_commit']+'; original main-run source: '+I['experiment_commit']+'. Verification code: 35146c488a08beaea56d8db79017ab1c56c178cd.','SmallCustom')
+p('Shared evaluation protocol SHA256:<br/>'+R['protocol_hash'],'SmallCustom')
+p('The archive contains the frozen plan, source and hashes, genuine main7 and ablation2 model outputs, per-user predictions/metrics, the detailed verification journal, spot-check worksheets and the updated AI-session export. Public Git contains source, aggregate results and this PDF; raw data, model weights and user-level logs are kept in the local submission package.','SmallCustom')
 page()
 h('References')
 refs=[
@@ -90,14 +108,24 @@ refs=[
 '[5] S. Jin, "Homework 3: Test Your Project Idea," FAR-Trans starter and HW2 LLM results, HSE University course repository, documentation commit 86df0e8e84b1f37eb092a47295014d717fe41f50; frozen baseline code 799e54c0493cf7e2b014152548ae5c18ee24a8f5. https://github.com/dryjins/RecSys-LLMs/blob/main/project/far-trans/instructions/homework3.md. Reference metrics: project/far-trans-llm/HW2_RESULTS.md in the same repository.',
 '[6] Qwen Team, official Qwen3-1.7B GGUF. https://huggingface.co/Qwen/Qwen3-1.7B-GGUF. Revision 90862c4b9d2787eaed51d12237eafdfe7c5f6077. Model SHA256: 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a.',
 '[7] G. Gerganov and contributors, llama.cpp, b12722. https://github.com/ggml-org/llama.cpp. Runtime commit e6443bd7eb970d940b0669cd9ea0d82d91d620a1.',
-'[8] P. A. Vorozhtsov, Session 1 study plan and Session 2 risk-Encoder experiment; FAR-Trans Lab prior team milestone. Internal coursework, November 2026. Reused main experiment source commit '+I['experiment_commit']+'. Personal-check confirmation recorded in the prior Codex chat.'
+'[8] P. A. Vorozhtsov, Session 1 study plan and Session 2 risk-Encoder experiment; FAR-Trans Lab prior team milestone. Internal coursework, November 2026. Reused main experiment source commit '+I['experiment_commit']+'. Personal verification and source-reading confirmations are preserved in the working-session export.'
 ]
-refs.append('[9] V. Nosov, HW3_Nosov_Enhanced: Profile-Aware Zero-Shot LLM Re-Ranking for Financial Asset Recommendation on FAR-Trans, individual coursework, 2 December 2026. Supplied privately by the student; used for discussion methodology only. No raw execution audit of colleague results was performed.')
-for ref in refs:p(html.escape(ref),'BodyCustom')
-p('Primary paper abstracts and course documents were consulted on 2 December 2026. The related-work discussion is restricted to these sources; no claim of exhaustive novelty is made.','SmallCustom')
-h('Reproducibility record')
-p('Shared evaluation protocol SHA256:<br/>'+R['protocol_hash'],'SmallCustom')
-p('Study artifacts: study_plan.json; hw3.py; test_hw3.py; frozen legacy source; outputs/main7 (reused original evidence); outputs/ablation2 (new requests and responses); outputs/hw3/results.json, predictions.jsonl, per_user.csv and verification.json. The submission archive includes user-level evidence locally. The public Git branch contains source, aggregate results and this PDF; raw data, model weights, user-level logs and session export are kept out of the public branch.','SmallCustom')
+refs.append('[9] V. Nosov, HW3_Nosov_Enhanced: Profile-Aware Zero-Shot LLM Re-Ranking for Financial Asset Recommendation on FAR-Trans, individual coursework, 2 December 2026. Supplied privately by the student; used for team discussion and comparison of approaches and conclusions. Colleague figures are attributed reported results, not independently rerun here.')
+roles=[
+ 'Student: read in full. Basis for data provenance, financial recommendation context and the temporal evaluation design.',
+ 'Student: read in full. Basis for the history-to-profile Encoder idea; its natural-language MovieLens profiles are distinguished from our measured risk distributions.',
+ 'Student: read in full. Financial history and market-context motivation; the knowledge-graph and alignment-training method is related work, not implemented here.',
+ 'Student: read in full. Literature basis for LLM text enrichment and the supplied asset-Encoder reference comparison.',
+ 'Student: read in full. Basis for HW3 requirements, baseline selection, development evaluation and reporting rules.',
+ 'Codex technical source. Exact experimental model, Q8_0 file, revision and SHA256 for reproducibility.',
+ 'Codex technical source. Local GGUF/Vulkan inference engine and its pinned implementation version.',
+ 'Student: own prior study and team materials, reviewed in full. Origin of the continuing research question and provenance of reused main-run evidence.',
+ 'Student: read in full. Post-HW2 team discussion, matched-control design and interpretation of profile interventions; contribution to refinement of the study.'
+]
+for ref,role in zip(refs,roles):
+ p(html.escape(ref),'ReferenceCustom')
+ p(html.escape(role),'ReferenceNote')
+p('The student confirmed full personal study of [1-5], [8] and [9] and independent repetition of the numerical checks in the working session. Source annotations describe their role in this study; no exhaustive novelty claim is made.','SmallCustom')
 
 def frame(c,doc):
     w,hh=doc.pagesize;c.setStrokeColor(GOLD);c.setLineWidth(1);c.line(20*mm,hh-17*mm,w-20*mm,hh-17*mm)

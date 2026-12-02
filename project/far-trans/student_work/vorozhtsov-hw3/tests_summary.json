@@ -6,7 +6,13 @@
   "total_tests": 79,
   "independent_real_data_rows": 900,
   "checked_ranked_ids": 9000,
-  "PDF_pages": 5,
-  "body_pages": 4,
-  "visual_QA": "Every page inspected; header contrast corrected and updated table pages re-inspected"
+  "PDF_pages": 6,
+  "body_pages": 5,
+  "visual_QA": "All six report pages visually inspected; no clipping or overlap; all four queued changes present.",
+  "references_pages": 1,
+  "raw_sample_tests": 4,
+  "raw_sample_records": 20,
+  "raw_sample_status": "20/20 PASS; 14 sufficient price windows",
+  "verification_script_link": "https://github.com/PetrVorozhtsov/RecSys-LLMs/blob/35146c488a08beaea56d8db79017ab1c56c178cd/project/far-trans/student_work/vorozhtsov-hw3/student_verify.py",
+  "measured_results_sha256": "fd310d871a5e7f2fbc666dafcb64ebe36955e11f8000e3803dc42bb8eab9945b"
 }

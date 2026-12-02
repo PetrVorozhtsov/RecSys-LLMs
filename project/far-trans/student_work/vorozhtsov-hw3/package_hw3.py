@@ -37,6 +37,7 @@ def package():
     for p in ROOT.rglob('*'):
         rel=p.relative_to(ROOT)
         if not p.is_file() or any(x in ['__pycache__','.git','render_check'] for x in rel.parts):continue
+        if p.name == 'student_verify_full_original.py':continue
         if p.suffix.lower() in ['.pyc','.zip','.png','.gguf','.exe','.dll']:continue
         files.append((p,rel))
     # Preserve the already documented original model-execution provenance too.
