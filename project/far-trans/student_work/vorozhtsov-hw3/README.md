@@ -43,8 +43,7 @@ For fresh ablation inference, preserve previous evidence and use a clean copy of
 this project without `outputs/ablation2/responses.jsonl`. `prepare` deliberately
 refuses to overwrite existing responses. Model/runtime assets are the same
 pinned official Qwen GGUF / llama.cpp Vulkan assets as HW2. Place the HW2 resource
-folder (containing `models/` and `runtime/manifest.json`) at `../.. /hw 8` as in
-this workspace, or set `HW3_RESOURCE_ROOT` to that folder. The manifest contains
+folder (containing `models/` and `runtime/manifest.json`) in the existing `hw 8/` resource directory in this workspace, or set `HW3_RESOURCE_ROOT` to that folder. The manifest contains
 the exact local model and runtime paths; update those paths after relocation,
 retaining hashes and recording platform changes. Model and runtime downloads
 can be reproduced with the legacy `download_runtime.py` from a suitable resource

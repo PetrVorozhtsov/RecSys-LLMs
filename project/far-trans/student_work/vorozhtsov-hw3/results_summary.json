@@ -1,0 +1,355 @@
+{
+  "development_only": true,
+  "methods": {
+    "popularity": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.028590012799467643,
+      "ndcg_at_10_nonempty": 0.25990920726788763
+    },
+    "cbf": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.020100011736078574,
+      "ndcg_at_10_nonempty": 0.18272737941889614
+    },
+    "latest_buy": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.027722649787649066,
+      "ndcg_at_10_nonempty": 0.2520240889786279
+    },
+    "latest_buy_or_sell": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.027107048693904026,
+      "ndcg_at_10_nonempty": 0.2464277153991275
+    },
+    "user_knn": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.02851755867914901,
+      "ndcg_at_10_nonempty": 0.2592505334468092
+    },
+    "statistical_risk": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.026714477327687725,
+      "ndcg_at_10_nonempty": 0.24285888479716114
+    },
+    "llm_risk": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.02851755867914901,
+      "ndcg_at_10_nonempty": 0.2592505334468092
+    },
+    "statistical_risk_2": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.03339443454642879,
+      "ndcg_at_10_nonempty": 0.30358576860389813
+    },
+    "llm_risk_2": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.02851755867914901,
+      "ndcg_at_10_nonempty": 0.2592505334468092
+    }
+  },
+  "profile_diagnostics": {
+    "main7": {
+      "users": 100,
+      "effective_nonuniform_profiles": 0,
+      "raw_near_uniform_profiles": 100,
+      "valid_outputs": 100,
+      "repairs": 0,
+      "fallbacks": 0,
+      "generation_seconds": 706.5799074000679,
+      "input_tokens": 43827,
+      "output_tokens": 22732
+    },
+    "ablation2": {
+      "users": 100,
+      "effective_nonuniform_profiles": 0,
+      "raw_near_uniform_profiles": 100,
+      "valid_outputs": 100,
+      "repairs": 0,
+      "fallbacks": 0,
+      "generation_seconds": 1166.3219645998906,
+      "input_tokens": 39672,
+      "output_tokens": 22860
+    },
+    "llm_risk": {
+      "same_top10_as_knn": 100
+    },
+    "llm_risk_2": {
+      "same_top10_as_knn": 100
+    },
+    "statistical_risk": {
+      "same_top10_as_knn": 31
+    },
+    "statistical_risk_2": {
+      "same_top10_as_knn": 21
+    }
+  },
+  "paired": {
+    "llm_risk minus statistical_risk": {
+      "mean_delta": 0.0018030813514612859,
+      "improved": 3,
+      "worse": 0,
+      "ties": 97,
+      "bootstrap_percentile_95": [
+        0.0,
+        0.00444318026552855
+      ],
+      "bootstrap_seed": 42,
+      "replicates": 10000,
+      "interpretation": "Descriptive paired user bootstrap, not a significance or causal claim"
+    },
+    "llm_risk_2 minus statistical_risk_2": {
+      "mean_delta": -0.004876875867279782,
+      "improved": 2,
+      "worse": 3,
+      "ties": 95,
+      "bootstrap_percentile_95": [
+        -0.016467631450929453,
+        0.0020699886275214125
+      ],
+      "bootstrap_seed": 42,
+      "replicates": 10000,
+      "interpretation": "Descriptive paired user bootstrap, not a significance or causal claim"
+    },
+    "llm_risk minus llm_risk_2": {
+      "mean_delta": 0.0,
+      "improved": 0,
+      "worse": 0,
+      "ties": 100,
+      "bootstrap_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_seed": 42,
+      "replicates": 10000,
+      "interpretation": "Descriptive paired user bootstrap, not a significance or causal claim"
+    },
+    "statistical_risk minus statistical_risk_2": {
+      "mean_delta": -0.006679957218741068,
+      "improved": 0,
+      "worse": 4,
+      "ties": 96,
+      "bootstrap_percentile_95": [
+        -0.019009468558088112,
+        -4.368029866009371e-05
+      ],
+      "bootstrap_seed": 42,
+      "replicates": 10000,
+      "interpretation": "Descriptive paired user bootstrap, not a significance or causal claim"
+    }
+  },
+  "candidate_recall_micro": 0.8888888888888888,
+  "candidate_hits": 16,
+  "total_truth": 18,
+  "failure_cases": [
+    {
+      "cohort_index": 30,
+      "future_assets": 2,
+      "candidate_hits": 2,
+      "candidate_count": 14,
+      "scores": {
+        "popularity": 0.48381288316677695,
+        "cbf": 0.6131471927654584,
+        "latest_buy": 0.8772153153380493,
+        "latest_buy_or_sell": 0.8772153153380493,
+        "user_knn": 0.5706417189553201,
+        "statistical_risk": 0.5706417189553201,
+        "llm_risk": 0.5706417189553201,
+        "statistical_risk_2": 0.6509209298071326,
+        "llm_risk_2": 0.5706417189553201
+      }
+    },
+    {
+      "cohort_index": 31,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 38,
+      "scores": {
+        "popularity": 0.31546487678572877,
+        "cbf": 0.5,
+        "latest_buy": 0.38685280723454163,
+        "latest_buy_or_sell": 0.3562071871080222,
+        "user_knn": 0.43067655807339306,
+        "statistical_risk": 0.3333333333333333,
+        "llm_risk": 0.43067655807339306,
+        "statistical_risk_2": 0.3333333333333333,
+        "llm_risk_2": 0.43067655807339306
+      }
+    },
+    {
+      "cohort_index": 39,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 50,
+      "scores": {
+        "popularity": 0.3333333333333333,
+        "cbf": 0.5,
+        "latest_buy": 0.31546487678572877,
+        "latest_buy_or_sell": 0.3010299956639812,
+        "user_knn": 0.5,
+        "statistical_risk": 0.43067655807339306,
+        "llm_risk": 0.5,
+        "statistical_risk_2": 1.0,
+        "llm_risk_2": 0.5
+      }
+    },
+    {
+      "cohort_index": 45,
+      "future_assets": 6,
+      "candidate_hits": 6,
+      "candidate_count": 50,
+      "scores": {
+        "popularity": 0.09546043308946735,
+        "cbf": 0.10778915452451095,
+        "latest_buy": 0.4725458388387121,
+        "latest_buy_or_sell": 0.527454161161288,
+        "user_knn": 0.5151254397262444,
+        "statistical_risk": 0.5014839712467825,
+        "llm_risk": 0.5151254397262444,
+        "statistical_risk_2": 0.5058520011127918,
+        "llm_risk_2": 0.5151254397262444
+      }
+    },
+    {
+      "cohort_index": 47,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 12,
+      "scores": {
+        "popularity": 0.0,
+        "cbf": 0.0,
+        "latest_buy": 0.0,
+        "latest_buy_or_sell": 0.0,
+        "user_knn": 0.0,
+        "statistical_risk": 0.0,
+        "llm_risk": 0.0,
+        "statistical_risk_2": 0.0,
+        "llm_risk_2": 0.0
+      }
+    },
+    {
+      "cohort_index": 48,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 50,
+      "scores": {
+        "popularity": 0.0,
+        "cbf": 0.0,
+        "latest_buy": 0.0,
+        "latest_buy_or_sell": 0.0,
+        "user_knn": 0.0,
+        "statistical_risk": 0.0,
+        "llm_risk": 0.0,
+        "statistical_risk_2": 0.0,
+        "llm_risk_2": 0.0
+      }
+    },
+    {
+      "cohort_index": 49,
+      "future_assets": 1,
+      "candidate_hits": 0,
+      "candidate_count": 32,
+      "scores": {
+        "popularity": 0.0,
+        "cbf": 0.0,
+        "latest_buy": 0.0,
+        "latest_buy_or_sell": 0.0,
+        "user_knn": 0.0,
+        "statistical_risk": 0.0,
+        "llm_risk": 0.0,
+        "statistical_risk_2": 0.0,
+        "llm_risk_2": 0.0
+      }
+    },
+    {
+      "cohort_index": 56,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 19,
+      "scores": {
+        "popularity": 0.6309297535714575,
+        "cbf": 0.0,
+        "latest_buy": 0.3333333333333333,
+        "latest_buy_or_sell": 0.31546487678572877,
+        "user_knn": 0.0,
+        "statistical_risk": 0.0,
+        "llm_risk": 0.0,
+        "statistical_risk_2": 0.0,
+        "llm_risk_2": 0.0
+      }
+    },
+    {
+      "cohort_index": 69,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 10,
+      "scores": {
+        "popularity": 1.0,
+        "cbf": 0.2890648263178879,
+        "latest_buy": 0.38685280723454163,
+        "latest_buy_or_sell": 0.3333333333333333,
+        "user_knn": 0.6309297535714575,
+        "statistical_risk": 0.6309297535714575,
+        "llm_risk": 0.6309297535714575,
+        "statistical_risk_2": 0.6309297535714575,
+        "llm_risk_2": 0.6309297535714575
+      }
+    },
+    {
+      "cohort_index": 72,
+      "future_assets": 1,
+      "candidate_hits": 1,
+      "candidate_count": 50,
+      "scores": {
+        "popularity": 0.0,
+        "cbf": 0.0,
+        "latest_buy": 0.0,
+        "latest_buy_or_sell": 0.0,
+        "user_knn": 0.0,
+        "statistical_risk": 0.0,
+        "llm_risk": 0.0,
+        "statistical_risk_2": 0.0,
+        "llm_risk_2": 0.0
+      }
+    },
+    {
+      "cohort_index": 94,
+      "future_assets": 2,
+      "candidate_hits": 1,
+      "candidate_count": 18,
+      "scores": {
+        "popularity": 0.0,
+        "cbf": 0.0,
+        "latest_buy": 0.0,
+        "latest_buy_or_sell": 0.0,
+        "user_knn": 0.20438239758848611,
+        "statistical_risk": 0.20438239758848611,
+        "llm_risk": 0.20438239758848611,
+        "statistical_risk_2": 0.21840743681816419,
+        "llm_risk_2": 0.20438239758848611
+      }
+    }
+  ],
+  "reused_main_source_commit": "8e429c5c43da77cef9d8f723b4a036b0e0cf8e70",
+  "all_900_user_method_rows_independently_recomputed": true,
+  "protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+  "analysis_seconds": 13.31372959993314,
+  "baseline_recheck_seconds": 7.853401500033215
+}

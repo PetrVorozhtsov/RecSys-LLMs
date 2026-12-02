@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "new_ablation_tests": 5,
+  "risk_and_profile_tests": 16,
+  "instructor_tests": 58,
+  "total_tests": 79,
+  "independent_real_data_rows": 900,
+  "checked_ranked_ids": 9000,
+  "PDF_pages": 5,
+  "body_pages": 4,
+  "visual_QA": "Every page inspected; header contrast corrected and updated table pages re-inspected"
+}
