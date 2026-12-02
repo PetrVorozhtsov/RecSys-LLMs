@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 outputs/
+validation/
 submission/*session*.jsonl
 submission/*.zip
 submission/render_check/

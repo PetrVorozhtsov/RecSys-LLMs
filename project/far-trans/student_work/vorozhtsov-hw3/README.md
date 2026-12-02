@@ -77,3 +77,10 @@ check or combined team experiment is claimed.
 
 The individual PDF and AI-session export must be sent through the course channel;
 publishing this branch alone does not submit the homework.
+
+## Student verification of 20 raw records
+
+See [STUDENT_VERIFY.md](STUDENT_VERIFY.md) for `student_verify.py`: a deterministic
+20-row sample from the complete transactions CSV, checked against all four files.
+Use `--full-audit` with saved HW3 artifacts to also execute all 15 journal checks.
+Raw sample logs are saved under ignored `validation/`.
